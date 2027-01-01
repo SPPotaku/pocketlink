@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>PocketLink v2.2.10</title>
+<title>PocketLink v2.2.11</title>
 <style>
   :root {
     --bg1: #0b1220;
@@ -150,7 +150,7 @@
       <div class="title">PocketLink</div>
       <div class="subtitle">通用 AI 手机桥接 · 超轻联网版</div>
     </div>
-    <div class="badge">v2.2.10</div>
+    <div class="badge">v2.2.11</div>
   </div>
 
   <!-- 核心状态卡片 -->
@@ -406,7 +406,7 @@ async function refreshStatus(quiet = true) {
   const res = await ksuExec(`sh ${MOD}/tools/status.sh`, 10000);
   if (res.demo) {
     applyStatus({
-      version: "v2.2.10", selinux: "Enforcing", bat: "88",
+      version: "v2.2.11", selinux: "Enforcing", bat: "88",
       termuxInstalled: true, uid: "10xxx", sshdBin: true,
       sshListen: true, sshBanner: true, authKeys: true, sshPwAuth: "no",
       guardOk: true, nwOk: true, termuxKa: true,
@@ -624,7 +624,7 @@ function copyMcpCmd() {
 }
 function copyDiag() {
   const txt = [
-    `PocketLink v2.2.10 诊断报告`,
+    `PocketLink v2.2.11 诊断报告`,
     `TS_IP=${lastState.tsIp || "none"} BACKEND=${lastState.tsBackend || "unknown"} RELAY=${lastState.tsRelay || "direct"} ONLINE=${lastState.tsOnline}`,
     `SRC_IP=${lastState.srcIp || "none"} IFACE=${lastState.srcIface || "none"} TUN0=${lastState.tun0}`,
     `SSH_LISTEN=${lastState.sshListen} BANNER=${lastState.sshBanner} PW_AUTH=${lastState.sshPwAuth}`,
