@@ -1,5 +1,5 @@
 #!/system/bin/sh
-# PocketLink v2.2.10 full non-blocking reconnect helper with lock & post-reconnect verification.
+# PocketLink v2.2.11 full non-blocking reconnect helper with lock & post-reconnect verification.
 
 MODDIR="$(dirname "$(dirname "$(realpath "$0")")")"
 . "${MODDIR}/tools/common.sh"
@@ -98,12 +98,22 @@ if [ "$ok" -eq 1 ]; then
         ping_target="$(timeout 3 "$TS_BIN" status --json 2>/dev/null | LD_LIBRARY_PATH="${PREFIX}/lib" "$PY" -c 'import json,sys; d=json.loads(sys.stdin.read()); ps=[p for p in (d.get("Peer") or {}).values() if p.get("Online")]; ips=[next((x for x in (p.get("TailscaleIPs") or []) if "." in x),"") for p in ps]; print(next((i for i in ips if i),""))' 2>/dev/null || true)"
     fi
     if [ -n "$ping_target" ] && [ -n "$TS_BIN" ]; then
-        if timeout 4 "$TS_BIN" ping --c=1 --timeout=3s "$ping_target" 2>&1 | grep -qi "pong"; then
+        ping_ok=0
+        pk=1
+        while [ "$pk" -le 3 ]; do
+            if timeout 7 "$TS_BIN" ping --c=2 --timeout=5s "$ping_target" 2>&1 | grep -qi "pong"; then
+                ping_ok=1
+                break
+            fi
+            [ "$pk" -lt 3 ] && sleep 4
+            pk=$((pk + 1))
+        done
+        if [ "$ping_ok" -eq 1 ]; then
             echo "ok" > "$STATUS_FILE"
-            pl_log "$LOG" "reconnect.sh verified OK (pong from ${ping_target})"
+            pl_log "$LOG" "reconnect.sh verified OK (pong from ${ping_target}, try=${pk}/3)"
         else
             echo "ok_degraded" > "$STATUS_FILE"
-            pl_log "$LOG" "reconnect.sh Running, data-plane ping to ${ping_target} did not pong yet"
+            pl_log "$LOG" "reconnect.sh Running, data-plane ping to ${ping_target} did not pong after 3 tries"
         fi
     else
         echo "ok" > "$STATUS_FILE"

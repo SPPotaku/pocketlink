@@ -1,5 +1,5 @@
 #!/system/bin/sh
-# PocketLink v2.2.10 network & data-plane watcher for tailscaled.
+# PocketLink v2.2.11 network & data-plane watcher for tailscaled.
 # - Reads real physical interface IPv4 (ignores tun0 / fake-IP / Tailscale range).
 # - Checks airplane mode & physical IP & online peer before probing/restarting.
 # - Data-plane probe: BackendState + LastHandshake/Relay + tailscale ping --c=1 --timeout=3s.
@@ -21,6 +21,16 @@ ensure_state_dir
 if existing="$(is_pid_running "$PIDFILE" "net_watcher.sh")" && [ "$existing" != "$$" ]; then
     exit 0
 fi
+# Extra /proc scan guard prevents dual instances even when pidfile was deleted during reconnect
+for _pdir in /proc/[0-9]*; do
+    _pid="${_pdir#/proc/}"
+    [ "$_pid" = "$$" ] && continue
+    [ -r "$_pdir/cmdline" ] || continue
+    _cmd="$(tr '\0' ' ' < "$_pdir/cmdline" 2>/dev/null)"
+    case "$_cmd" in
+        *pocketlink/tools/net_watcher.sh*) exit 0 ;;
+    esac
+done
 echo "$$" > "$PIDFILE"
 chmod 600 "$PIDFILE"
 trap 'rm -f "$PIDFILE"' EXIT INT TERM
@@ -142,7 +152,7 @@ for _, age, ip4 in peers[:3]:
                 hs_age="$(echo "$line" | cut -d'|' -f3)"
                 self_relay="$(echo "$line" | cut -d'|' -f4)"
                 last_detail="peer=${peer_ip},hs_age=${hs_age}s,relay=${self_relay:-direct}"
-                ping_out="$(timeout 4 "$TS_BIN" ping --c=1 --timeout=3s "$peer_ip" 2>&1 || true)"
+                ping_out="$(timeout 7 "$TS_BIN" ping --c=2 --timeout=5s "$peer_ip" 2>&1 || true)"
                 if echo "$ping_out" | grep -qi "pong"; then
                     rtt="$(echo "$ping_out" | grep -i "pong" | head -n 1)"
                     IFS="$old_ifs"
@@ -204,7 +214,7 @@ restart_tailscaled_with_retry() {
         pl_log "$LOG" "restart begin (reason=$reason, attempt=$attempt/3)"
         stop_tailscaled_graceful
         tailscaled.service start >> "$LOG" 2>&1
-        sleep 6
+        sleep 10
         TS_BIN=""
         pr="$(probe_dataplane 2>&1)"
         prc=$?
@@ -225,7 +235,7 @@ stalled_count=0
 guard_revives=0
 guard_ok_streak=0
 sig_fail_backoff=0
-pl_log "$LOG" "net_watcher v2.2.10 started (pid=$$, interval=${CHECK_INTERVAL}s, initial_sig=${last_sig})"
+pl_log "$LOG" "net_watcher v2.2.11 started (pid=$$, interval=${CHECK_INTERVAL}s, initial_sig=${last_sig})"
 
 while true; do
     sleep "$CHECK_INTERVAL"

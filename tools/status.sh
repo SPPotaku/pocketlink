@@ -1,9 +1,9 @@
 #!/system/bin/sh
-# PocketLink v2.2.10 quick status probe (single tailscale status --json call)
+# PocketLink v2.2.11 quick status probe (single tailscale status --json call)
 MODDIR="$(dirname "$(dirname "$(realpath "$0")")")"
 . "${MODDIR}/tools/common.sh"
 
-echo "VERSION=v2.2.10"
+echo "VERSION=v2.2.11"
 echo "SELINUX=$(getenforce 2>/dev/null || echo unknown)"
 echo "SDK=$(getprop ro.build.version.sdk 2>/dev/null || echo 0)"
 echo "BAT=$(dumpsys battery 2>/dev/null | awk '/level:/{print $2; exit}')"

@@ -1,5 +1,5 @@
 #!/system/bin/sh
-# PocketLink v2.2.10 sshd guardian loop with exponential backoff & SSH banner check.
+# PocketLink v2.2.11 sshd guardian loop with exponential backoff & SSH banner check.
 
 MODDIR="$(dirname "$(dirname "$(realpath "$0")")")"
 . "${MODDIR}/tools/common.sh"
@@ -95,8 +95,18 @@ while true; do
         continue
     fi
 
-    # Mutual supervision: ensure net_watcher.sh stays alive (skip when module disabled)
-    if is_pid_running "${STATE_DIR}/net_watcher.pid" "net_watcher.sh" >/dev/null 2>&1; then
+    # Mutual supervision: ensure net_watcher.sh stays alive (skip when module disabled or reconnecting)
+    _rec_active=0
+    if [ -d "${STATE_DIR}/reconnect.lock" ]; then
+        _now_s="$(date +%s 2>/dev/null || echo 0)"
+        _lk_s="$(stat -c %Y "${STATE_DIR}/reconnect.lock" 2>/dev/null || echo 0)"
+        if [ "$_now_s" -gt 0 ] && [ "$_lk_s" -gt 0 ] && [ $((_now_s - _lk_s)) -le 60 ]; then
+            _rec_active=1
+        fi
+    fi
+    if [ "$_rec_active" -eq 1 ]; then
+        :
+    elif is_pid_running "${STATE_DIR}/net_watcher.pid" "net_watcher.sh" >/dev/null 2>&1; then
         nw_ok_streak=$((nw_ok_streak + 1))
         if [ "$nw_ok_streak" -ge 10 ]; then nw_revives=0; nw_ok_streak=0; fi
     elif [ "$nw_revives" -lt 5 ]; then

@@ -1,5 +1,5 @@
 #!/system/bin/sh
-# PocketLink v2.2.10 safe Doze/AppOps keep-alive for Termux & droid-mcp.
+# PocketLink v2.2.11 safe Doze/AppOps keep-alive for Termux & droid-mcp.
 # NEVER modifies oom_score_adj.
 
 MODDIR="$(dirname "$(dirname "$(realpath "$0")")")"
