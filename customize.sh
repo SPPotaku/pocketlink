@@ -1,10 +1,10 @@
 #!/system/bin/sh
-# KernelSU / Magisk / APatch installer for PocketLink v2.2.10 (Online Slim).
+# KernelSU / Magisk / APatch installer for PocketLink v2.2.11 (Online Slim).
 # Flash phase is fast & non-blocking: detects installed components only.
 # Missing components are downloaded asynchronously with progress from WebUI after reboot.
 SKIPUNZIP=0
 
-VER="v2.2.10"
+VER="v2.2.11"
 STATE_DIR="/data/adb/pocketlink_state"
 
 ui_print "========================================"
