@@ -1,0 +1,6 @@
+id=pocketlink
+name=PocketLink (Online Slim)
+version=v2.2.10
+versionCode=230
+author=PocketLink
+description=通用 AI 手机桥接（超轻联网版 ~30KB）：真数据面探活 + 一键关闭 SSH 密码认证闭环（harden_ssh.sh + 语法校验回滚 + 自动重启 sshd + 前端刷新）+ 真数据面探活 + 阻断 settings.sh set -e 泄漏。
