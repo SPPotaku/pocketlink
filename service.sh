@@ -1,5 +1,5 @@
 #!/system/bin/sh
-# PocketLink v2.2.11 boot service (gentle on HyperOS / SystemUI).
+# PocketLink v2.2.12 boot service (gentle on HyperOS / SystemUI).
 
 MODDIR="${0%/*}"
 . "${MODDIR}/tools/common.sh"

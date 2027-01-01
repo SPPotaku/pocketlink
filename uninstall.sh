@@ -1,5 +1,5 @@
 #!/system/bin/sh
-# PocketLink v2.2.11 uninstall cleanup.
+# PocketLink v2.2.12 uninstall cleanup.
 # Stops PocketLink daemons, revokes Termux Doze/AppOps whitelist,
 # removes droid-mcp Accessibility entry (preserving other services), and removes state dir.
 # Note: Keeps Tailscale login state & Termux data intact. Run `pm uninstall io.droidmcp.app`

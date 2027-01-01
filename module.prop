@@ -1,6 +1,6 @@
 id=pocketlink
 name=PocketLink (Online Slim)
-version=v2.2.11
-versionCode=231
+version=v2.2.12
+versionCode=232
 author=PocketLink
 description=通用 AI 手机桥接（超轻联网版 ~30KB）：真数据面探活 + 根治重连双开 net_watcher 与中继探活误重启（sshd_guard 避让 reconnect.lock + /proc 单实例锁 + ping 放宽重试）。
