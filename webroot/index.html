@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>PocketLink v2.2.11</title>
+<title>PocketLink v2.2.12</title>
 <style>
   :root {
     --bg1: #0b1220;
@@ -141,6 +141,12 @@
     font-family: ui-monospace, SFMono-Regular, monospace;
     background: rgba(0,0,0,0.35); padding: 2px 6px; border-radius: 6px; font-size: 11.5px;
   }
+.donate-details{margin-top:8px}
+.donate-details summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:600;color:var(--text,#e8edf7);padding:2px 0}
+.donate-details summary::-webkit-details-marker{display:none}
+.donate-toggle{font-size:12px;font-weight:500;color:#7da6ff}
+.donate-body{margin-top:12px;text-align:center}
+.donate-qr{width:210px;max-width:70%;height:auto;border-radius:14px;background:#fff;padding:10px;display:block;margin:0 auto 8px;box-shadow:0 4px 16px rgba(0,0,0,0.22)}
 </style>
 </head>
 <body>
@@ -150,7 +156,7 @@
       <div class="title">PocketLink</div>
       <div class="subtitle">通用 AI 手机桥接 · 超轻联网版</div>
     </div>
-    <div class="badge">v2.2.11</div>
+    <div class="badge">v2.2.12</div>
   </div>
 
   <!-- 核心状态卡片 -->
@@ -262,6 +268,19 @@
     </div>
     <div class="logbox" id="logBox">等待加载…</div>
     <div class="hint">状态目录权限 <span class="code-pill">700</span>，日志权限 <span class="code-pill">600</span>，超过 2000 行自动裁剪（保留约 24 小时探活记录，含开机秒数 uptime）。</div>
+  </div>
+  <!-- 自愿赞赏（默认折叠，不打扰日常使用） -->
+  <div class="card">
+    <details class="donate-details">
+      <summary>
+        <span>自愿赞赏 · 请作者喝杯咖啡</span>
+        <span class="donate-toggle">展开微信赞赏码</span>
+      </summary>
+      <div class="donate-body">
+        <img class="donate-qr" src="./donate.jpg" alt="微信支付自愿赞赏码" loading="lazy">
+        <div class="hint">PocketLink 完全开源免费，所有功能无任何限制。如果觉得好用，欢迎自愿支持后续维护。</div>
+      </div>
+    </details>
   </div>
 </div>
 
@@ -406,7 +425,7 @@ async function refreshStatus(quiet = true) {
   const res = await ksuExec(`sh ${MOD}/tools/status.sh`, 10000);
   if (res.demo) {
     applyStatus({
-      version: "v2.2.11", selinux: "Enforcing", bat: "88",
+      version: "v2.2.12", selinux: "Enforcing", bat: "88",
       termuxInstalled: true, uid: "10xxx", sshdBin: true,
       sshListen: true, sshBanner: true, authKeys: true, sshPwAuth: "no",
       guardOk: true, nwOk: true, termuxKa: true,
@@ -624,7 +643,7 @@ function copyMcpCmd() {
 }
 function copyDiag() {
   const txt = [
-    `PocketLink v2.2.11 诊断报告`,
+    `PocketLink v2.2.12 诊断报告`,
     `TS_IP=${lastState.tsIp || "none"} BACKEND=${lastState.tsBackend || "unknown"} RELAY=${lastState.tsRelay || "direct"} ONLINE=${lastState.tsOnline}`,
     `SRC_IP=${lastState.srcIp || "none"} IFACE=${lastState.srcIface || "none"} TUN0=${lastState.tun0}`,
     `SSH_LISTEN=${lastState.sshListen} BANNER=${lastState.sshBanner} PW_AUTH=${lastState.sshPwAuth}`,
