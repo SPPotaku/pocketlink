@@ -1,5 +1,5 @@
 #!/system/bin/sh
-# Shared helpers for PocketLink v2.2.11
+# Shared helpers for PocketLink v2.2.12
 
 STATE_DIR="/data/adb/pocketlink_state"
 PREFIX="/data/data/com.termux/files/usr"

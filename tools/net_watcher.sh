@@ -1,5 +1,5 @@
 #!/system/bin/sh
-# PocketLink v2.2.11 network & data-plane watcher for tailscaled.
+# PocketLink v2.2.12 network & data-plane watcher for tailscaled.
 # - Reads real physical interface IPv4 (ignores tun0 / fake-IP / Tailscale range).
 # - Checks airplane mode & physical IP & online peer before probing/restarting.
 # - Data-plane probe: BackendState + LastHandshake/Relay + tailscale ping --c=1 --timeout=3s.
@@ -235,7 +235,7 @@ stalled_count=0
 guard_revives=0
 guard_ok_streak=0
 sig_fail_backoff=0
-pl_log "$LOG" "net_watcher v2.2.11 started (pid=$$, interval=${CHECK_INTERVAL}s, initial_sig=${last_sig})"
+pl_log "$LOG" "net_watcher v2.2.12 started (pid=$$, interval=${CHECK_INTERVAL}s, initial_sig=${last_sig})"
 
 while true; do
     sleep "$CHECK_INTERVAL"

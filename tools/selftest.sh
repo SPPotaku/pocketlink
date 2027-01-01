@@ -1,5 +1,5 @@
 #!/system/bin/sh
-# PocketLink v2.2.11 on-device acceptance self-test.
+# PocketLink v2.2.12 on-device acceptance self-test.
 MODDIR="$(dirname "$(dirname "$(realpath "$0")")")"
 . "${MODDIR}/tools/common.sh"
 
@@ -19,7 +19,7 @@ if [ -n "$TS_BIN" ]; then
 fi
 [ -z "$TS_IP_VAL" ] && TS_IP_VAL="$(get_ts_ip)"
 
-echo "=== PocketLink v2.2.11 Self-Test ==="
+echo "=== PocketLink v2.2.12 Self-Test ==="
 echo "Date: $(date '+%F %T')"
 echo "SELinux: $(getenforce 2>/dev/null || echo unknown)"
 echo "Android API: $(getprop ro.build.version.sdk 2>/dev/null)"

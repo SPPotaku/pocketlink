@@ -1,5 +1,5 @@
 #!/system/bin/sh
-# PocketLink v2.2.11 full non-blocking reconnect helper with lock & post-reconnect verification.
+# PocketLink v2.2.12 full non-blocking reconnect helper with lock & post-reconnect verification.
 
 MODDIR="$(dirname "$(dirname "$(realpath "$0")")")"
 . "${MODDIR}/tools/common.sh"

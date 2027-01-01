@@ -1,5 +1,5 @@
 #!/system/bin/sh
-# PocketLink v2.2.11 one-click SSH password auth hardening closed loop.
+# PocketLink v2.2.12 one-click SSH password auth hardening closed loop.
 # 1) Backup sshd_config -> sshd_config.bak
 # 2) Set PasswordAuthentication no & KbdInteractiveAuthentication no (handles # commented lines)
 # 3) Validate syntax with sshd -t (rollback on failure)

@@ -1,5 +1,5 @@
 #!/system/bin/sh
-# PocketLink v2.2.11 sshd guardian loop with exponential backoff & SSH banner check.
+# PocketLink v2.2.12 sshd guardian loop with exponential backoff & SSH banner check.
 
 MODDIR="$(dirname "$(dirname "$(realpath "$0")")")"
 . "${MODDIR}/tools/common.sh"
